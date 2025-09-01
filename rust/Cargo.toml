@@ -1,0 +1,37 @@
+[package]
+name = "llm-api-rust"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+axum = { version = "0.7", features = ["macros"] }
+tokio = { version = "1.0", features = ["full"] }
+candle-core = { version = "0.9.1" }
+candle-nn = { version = "0.9.1" }
+candle-transformers = { version = "0.9.1" }
+tokenizers = "0.21.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+anyhow = "1.0.99"
+tracing = "0.1"
+rand = "*"
+tracing-subscriber = "0.3"
+hf-hub = { version = "0.4.3", features = ["tokio"] }
+thiserror = "2.0.16"
+chrono = { version = "0.4", features = ["serde"] }
+tower = { version = "0.5.2", features = ["util"] }
+tower-http = { version = "0.6.2", features = ["cors"] }
+uuid = { version = "1.18.0", features = ["v4", "serde"] }
+clap = { version = "4.0", features = ["derive"] }
+
+[features]
+default = []
+cuda = ["candle-core/cuda", "candle-nn/cuda", "candle-transformers/cuda"]
+metal = ["candle-core/metal", "candle-nn/metal", "candle-transformers/metal"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
